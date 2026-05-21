@@ -16,7 +16,8 @@ import java.io.StringWriter
 import java.time.LocalDateTime
 
 /**
- *
+ * Сервис управления подписками. Содержит всю бизнес-логику:
+ * создание, изменение статусов, фильтрацию, экспорт и автоматическое истечение подписок.
  */
 @Service
 @Transactional

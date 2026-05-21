@@ -6,7 +6,10 @@ import java.time.LocalDateTime
 enum class NotificationStatus {
     PENDING, SENT, CANCELLED
 }
-
+/**
+ * Запланированное уведомление о скором истечении подписки.
+ * Создаётся заранее, отправляется по расписанию через scheduler.
+ */
 @Entity
 @Table(name = "subscription_notifications")
 class SubscriptionNotification {

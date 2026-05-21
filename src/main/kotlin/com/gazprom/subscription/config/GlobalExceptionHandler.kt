@@ -8,8 +8,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 
-//Глобальный обработчик исключений.
-
+/**
+ * Глобальный обработчик исключений для всех контроллеров.
+ * Перехватывает исключения и возвращает понятный JSON вместо stacktrace.
+ */
 @RestControllerAdvice
 class GlobalExceptionHandler {
 

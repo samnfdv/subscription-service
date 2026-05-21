@@ -17,8 +17,10 @@ import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.time.LocalDateTime
-
-
+/**
+ * REST-контроллер для управления подписками.
+ * Обрабатывает HTTP-запросы и делегирует бизнес-логику в SubscriptionService.
+ */
 @RestController
 @RequestMapping("/api/v1/subscriptions")
 @Tag(name = "Подписки", description = "Управление пользовательскими подписками")

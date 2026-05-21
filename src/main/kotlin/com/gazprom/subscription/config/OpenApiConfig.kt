@@ -10,8 +10,8 @@ import org.springframework.context.annotation.Configuration
  * Конфигурация Swagger / OpenAPI.
  *
  * После запуска сервиса документация доступна на:
- *   http://localhost:8080/swagger-ui.html  — красивый UI
- *   http://localhost:8080/api-docs          — сырой JSON
+ *   http://localhost:8080/swagger-ui.html  - красивый UI
+ *   http://localhost:8080/api-docs          - сырой JSON
  *
  * Через Swagger UI можно тыкать все эндпоинты прямо в браузере.
  */

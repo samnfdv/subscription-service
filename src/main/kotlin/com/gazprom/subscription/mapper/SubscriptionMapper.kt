@@ -7,7 +7,8 @@ import com.gazprom.subscription.entity.SubscriptionStatusHistory
 import org.springframework.stereotype.Component
 
 /**
- * Mapper - преобразует Entity в DTO и обратно.
+ * Преобразует Entity-объекты в DTO для передачи через API.
+ * Отделяет внутреннюю модель БД от внешнего представления данных.
  */
 @Component
 class SubscriptionMapper {

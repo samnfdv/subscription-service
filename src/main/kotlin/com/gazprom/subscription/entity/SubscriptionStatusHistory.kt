@@ -2,7 +2,10 @@ package com.gazprom.subscription.entity
 
 import jakarta.persistence.*
 import java.time.LocalDateTime
-
+/**
+ * Запись об изменении статуса подписки.
+ * Хранит предыдущий и новый статус, причину и время изменения.
+ */
 @Entity
 @Table(name = "subscription_status_history")
 class SubscriptionStatusHistory {

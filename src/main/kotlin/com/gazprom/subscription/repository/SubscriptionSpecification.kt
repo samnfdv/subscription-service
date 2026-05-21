@@ -6,7 +6,8 @@ import org.springframework.data.jpa.domain.Specification
 import java.time.LocalDateTime
 
 /**
- *
+ * Динамические фильтры для запросов к таблице подписок.
+ * Каждый метод возвращает условие фильтрации, которые комбинируются через buildFilter().
  */
 object SubscriptionSpecification {
 

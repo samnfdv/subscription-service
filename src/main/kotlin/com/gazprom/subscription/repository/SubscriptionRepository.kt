@@ -11,7 +11,8 @@ import org.springframework.data.repository.query.Param
 import java.time.LocalDateTime
 
 /**
- *
+ * Репозиторий для работы с подписками в БД.
+ * Содержит методы для фильтрации, поиска истёкших подписок и статистики.
  */
 interface SubscriptionRepository : JpaRepository<Subscription, Long>, JpaSpecificationExecutor<Subscription> {
 
