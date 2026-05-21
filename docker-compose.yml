@@ -1,0 +1,43 @@
+version: '3.8'
+
+# docker-compose — описывает несколько сервисов которые запускаются вместе.
+# Запуск: docker-compose up -d
+# Остановка: docker-compose down
+
+services:
+  # PostgreSQL база данных
+  postgres:
+    image: postgres:16-alpine
+    container_name: subscription-postgres
+    environment:
+      POSTGRES_DB: subscriptiondb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"      # host:container
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # данные сохраняются между перезапусками
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Наш сервис
+  app:
+    build: .
+    container_name: subscription-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/subscriptiondb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy  # ждём пока postgres станет healthy
+    restart: on-failure
+
+volumes:
+  postgres_data:

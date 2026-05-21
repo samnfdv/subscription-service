@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!--
+        Liquibase — это система миграций БД.
+        Каждый changeSet — это атомарное изменение схемы.
+        id + author должны быть уникальными в рамках проекта.
+        Liquibase запускает только те changeSet-ы, которые ещё не применялись.
+    -->
+
+    <changeSet id="1" author="gazprom-intern">
+        <createTable tableName="subscriptions">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- Кто подписан -->
+            <column name="user_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- На какой сервис -->
+            <column name="service_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Тариф (например: FREE, BASIC, PREMIUM) -->
+            <column name="plan" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Статус: ACTIVE, PAUSED, CANCELLED, EXPIRED -->
+            <column name="status" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Стоимость в копейках (целое число, без плавающей точки) -->
+            <column name="price" type="DECIMAL(19,2)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="currency" type="VARCHAR(10)" defaultValue="RUB">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="start_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="end_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Индексы для фильтров (ускоряют запросы) -->
+        <createIndex tableName="subscriptions" indexName="idx_subscriptions_user_id">
+            <column name="user_id"/>
+        </createIndex>
+
+        <createIndex tableName="subscriptions" indexName="idx_subscriptions_status">
+            <column name="status"/>
+        </createIndex>
+
+        <createIndex tableName="subscriptions" indexName="idx_subscriptions_service_name">
+            <column name="service_name"/>
+        </createIndex>
+
+        <createIndex tableName="subscriptions" indexName="idx_subscriptions_end_date">
+            <column name="end_date"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

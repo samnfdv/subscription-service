@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.gazprom.subscription.SubscriptionServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-05-21T20:19:59" hostname="MacBook-Pro-6.local" time="0.036">
+  <properties/>
+  <testcase name="resume expired subscription - should throw()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.014"/>
+  <testcase name="create subscription - end date before start date should throw()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.001"/>
+  <testcase name="expire subscriptions - should update status to EXPIRED()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.003"/>
+  <testcase name="status history - should have entry after status change()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.001"/>
+  <testcase name="cancel already cancelled subscription - should throw()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.001"/>
+  <testcase name="getById - not found should throw NoSuchElementException()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.001"/>
+  <testcase name="cancel active subscription - should succeed()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.005"/>
+  <testcase name="create subscription - happy path()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.001"/>
+  <testcase name="resume paused subscription - should succeed()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.001"/>
+  <testcase name="pause active subscription - should succeed()" classname="com.gazprom.subscription.SubscriptionServiceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
